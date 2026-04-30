@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHAROS // ALPHA-V3</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+      --bg: #0a0a0c;
+      --surface: #141417;
+      --border: #2d2d32;
+      --accent: #e8340a;
+      --accent-dim: #5c1808;
+      --text-main: #e4e4e7;
+      --text-muted: #a1a1aa;
+      --mono: 'Space Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2px;
+      background: var(--border);
+      border: 2px solid var(--border);
+    }
+
+    /* --- SIDEBAR --- */
+    aside {
+      background: var(--bg);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    nav ul { list-style: none; }
+    nav li {
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    nav li:hover { color: var(--accent); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    /* --- MAIN CONTENT --- */
+    main {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 40px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, #141417, #1a1a1f);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 64px;
+      line-height: 0.9;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    /* --- DATA GRID --- */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cell {
+      background: var(--surface);
+      padding: 24px;
+    }
+
+    .cell-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .val {
+      font-size: 32px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+
+    .val.loading { color: var(--border); font-style: italic; font-size: 20px; }
+
+    .sub-val {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      margin-top: 4px;
+    }
+
+    /* --- TERMINAL --- */
+    .terminal-section {
+      background: #000;
+      padding: 24px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #4ade80;
+      min-height: 200px;
+      overflow-y: auto;
+    }
+
+    /* --- PRIMITIVES --- */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .panel {
+      background: var(--surface);
+      padding: 32px;
+    }
+
+    .panel h2 {
+      font-size: 24px;
+      margin-bottom: 24px;
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    .item {
+      margin-bottom: 24px;
+    }
+
+    .item h4 {
+      color: var(--accent);
+      font-family: var(--mono);
+      text-transform: uppercase;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .item p { font-size: 14px; color: var(--text-muted); }
+
+    .link-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .link-list a {
+      color: var(--text-main);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      transition: 0.2s;
+    }
+
+    .link-list a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 1000px) {
+      .container { grid-template-columns: 1fr; }
+      aside { display: none; }
+      .content-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <aside>
+    <div class="logo-area">
+      <div class="brand-dot"></div>
+      PHAROS_ALPHA
+    </div>
+    <nav>
+      <ul>
+        <li>// Network_Pulse</li>
+        <li>// Core_Primitives</li>
+        <li>// Build_Angles</li>
+        <li>// Documentation</li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      STATUS: <span id="statusText" style="color:var(--accent)">INITIALIZING</span><br>
+      REFRESH: 20S<br><br>
+      © 2026 BY KENNYY
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="badge">BUILDER INTERFACE V2.0</div>
+      <h1>Pharos, <span style="color:var(--accent)">In Motion.</span></h1>
+      <p class="hero-desc">A high-performance ecosystem surface combining live RPC telemetry with core RealFi primitives.</p>
+    </header>
+
+    <div class="data-grid">
+      <div class="cell">
+        <div class="cell-label">Mainnet Block <span>01</span></div>
+        <div id="mainnetBlock" class="val loading">FETCHING...</div>
+        <div class="sub-val">Chain ID: <span id="mainnetChain">...</span></div>
+      </div>
+      <div class="cell">
+        <div class="cell-label">Testnet Block <span>02</span></div>
+        <div id="testnetBlock" class="val loading">FETCHING...</div>
+        <div class="sub-val">Chain ID: <span id="testnetChain">...</span></div>
+      </div>
+      <div class="cell">
+        <div class="cell-label">Mainnet Gas <span>03</span></div>
+        <div id="mainnetGas" class="val loading">FETCHING...</div>
+        <div class="sub-val">rpc.pharos.xyz</div>
+      </div>
+      <div class="cell">
+        <div class="cell-label">Testnet Gas <span>04</span></div>
+        <div id="testnetGas" class="val loading">FETCHING...</div>
+        <div class="sub-val">atlantic.dplabs-internal.com</div>
+      </div>
+    </div>
+
+    <div class="terminal-section" id="terminalFeed">
+      > SYSTEM READY...<br>
+      > AWAITING RPC HANDSHAKE...
+    </div>
+
+    <div class="content-grid">
+      <div class="panel">
+        <h2>Core Primitives</h2>
+        <div class="item">
+          <h4>x402 Protocol</h4>
+          <p>Micropayment rails for agent-native commerce and programmable API access flows.</p>
+        </div>
+        <div class="item">
+          <h4>Circle CCTP</h4>
+          <p>Native USDC burn-and-mint settlement for friction-free cross-chain liquidity.</p>
+        </div>
+        <div class="item">
+          <h4>Oracles + SPNs</h4>
+          <p>Specialized Proof Networks for RWA tracking and custom execution workloads.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Build Angles</h2>
+        <div class="item">
+          <h4>Agent Commerce Surface</h4>
+          <p>Usage-based API patterns and machine-to-machine payment flows.</p>
+        </div>
+        <div class="item">
+          <h4>RealFi Infra Board</h4>
+          <p>Mapping RWAs and settlement rails into one builder-friendly interface.</p>
+        </div>
+        <div class="link-list">
+          <a href="https://docs.pharos.xyz">DOCUMENTATION</a>
+          <a href="https://www.pharosscan.xyz">EXPLORER</a>
+          <a href="https://pharos.xyz/devhub">DEV HUB</a>
+          <a href="https://testnet.pharosnetwork.xyz/">TESTNET</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const endpoints = {
+    mainnet: 'https://rpc.pharos.xyz',
+    testnet: 'https://atlantic.dplabs-internal.com'
+  };
+
+  const terminal = document.getElementById('terminalFeed');
+  const statusText = document.getElementById('statusText');
+
+  async function rpcCall(url, method) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', method, params: [], id: 1 })
+    });
+    const data = await res.json();
+    return data.result;
+  }
+
+  async function updateNetwork() {
+    terminal.innerHTML += `<br>> POLLING RPC ENDPOINTS... [${new Date().toLocaleTimeString()}]`;
+    
+    try {
+      const [mBlock, mGas, mID, tBlock, tGas, tID] = await Promise.all([
+        rpcCall(endpoints.mainnet, 'eth_blockNumber'),
+        rpcCall(endpoints.mainnet, 'eth_gasPrice'),
+        rpcCall(endpoints.mainnet, 'net_version'),
+        rpcCall(endpoints.testnet, 'eth_blockNumber'),
+        rpcCall(endpoints.testnet, 'eth_gasPrice'),
+        rpcCall(endpoints.testnet, 'net_version')
+      ]);
+
+      const updateUI = (id, val, load = false) => {
+        const el = document.getElementById(id);
+        el.textContent = val;
+        if(!load) el.classList.remove('loading');
+      };
+
+      updateUI('mainnetBlock', parseInt(mBlock, 16).toLocaleString());
+      updateUI('mainnetGas', (parseInt(mGas, 16) / 1e9).toFixed(2) + ' GWEI');
+      updateUI('mainnetChain', mID);
+
+      updateUI('testnetBlock', parseInt(tBlock, 16).toLocaleString());
+      updateUI('testnetGas', (parseInt(tGas, 16) / 1e9).toFixed(2) + ' GWEI');
+      updateUI('testnetChain', tID);
+
+      statusText.textContent = "ONLINE";
+      statusText.style.color = "#4ade80";
+      terminal.innerHTML += `<br>> <span style="color:#4ade80">SUCCESS:</span> DATA SYNCHRONIZED.`;
+    } catch (e) {
+      statusText.textContent = "DEGRADED";
+      statusText.style.color = "var(--accent)";
+      terminal.innerHTML += `<br>> <span style="color:var(--accent)">ERROR:</span> RPC CONNECTION FAILED.`;
+    }
+    
+    terminal.scrollTop = terminal.scrollHeight;
+  }
+
+  updateNetwork();
+  setInterval(updateNetwork, 20000);
+</script>
+
+</body>
+</html>
